@@ -48,7 +48,7 @@ in {
       # Preserve this template's existing owner: update.sh upgrades Ghostty through Homebrew.
       auto-update = "off";
       font-family = "Hack Nerd Font";
-      font-size = 15;
+      font-size = 22;
       window-inherit-font-size = false;
     };
   };

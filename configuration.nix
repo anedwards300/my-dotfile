@@ -19,6 +19,10 @@
   # why: "I started on release 7's defaults" - a later release cannot silently change them. Set once.
   system.stateVersion = 7;
 
+  # why: Caps Lock sits where Escape should be; remapped once here instead of per-keyboard in System Settings.
+  system.keyboard.enableKeyMapping = true;
+  system.keyboard.remapCapsLockToEscape = true;
+
   # why: the Mac settings otherwise clicked through in System Settings, written down.
   system.defaults = {
     NSGlobalDomain = {
