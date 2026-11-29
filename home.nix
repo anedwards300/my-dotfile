@@ -26,7 +26,7 @@ in
     jq          # reads JSON on the command line; the status line under Claude's prompt needs it
     lazygit     # a full-screen git view: every change an agent made, staged and committed with one key
     git         # version control
-    gh          # GitHub from the terminal
+    # gh is installed by programs.gh below
     uv          # Python project environments and dependencies
     # why: coding agents use the newer package set, with exact revisions still fixed by flake.lock.
     # ./update.sh deliberately refreshes those revisions and applies both configurations.
@@ -44,6 +44,14 @@ in
   programs.git.enable = true;
   # why: without this, git guesses an author from your account name and the Mac's hostname and commits with that. This makes it refuse until name and email are set.
   programs.git.settings.user.useConfigOnly = true;
+  # why: lets macOS Keychain remember a GitHub token after you paste it once, instead of asking every push.
+  programs.git.settings.credential.helper = "osxkeychain";
+  # why: GitHub from the terminal. This also makes git ask gh for the GitHub login when pushing. That is what
+  # `gh auth setup-git` would do, but it can't: the git config is a read-only file Nix builds.
+  programs.gh.enable = true;
+  # why: gh rewrites config.yml every time it saves anything, its login included. A read-only file from Nix makes
+  # `gh auth login` fail. So Home Manager doesn't manage it, and gh keeps an ordinary file it can write.
+  xdg.configFile."gh/config.yml".enable = lib.mkForce false;
 
   # why: the Mac's default shell, with the two things that make it pleasant.
   programs.zsh = {
